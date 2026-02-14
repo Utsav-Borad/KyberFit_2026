@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KyberFit | Stress Quiz</title>
+</head>
+<body>
+
+<h2>Stress Level Quiz</h2>
+
+<p>How often do you feel stressed?</p>
+<select id="q1">
+  <option value="2">Rarely</option>
+  <option value="5">Sometimes</option>
+  <option value="8">Often</option>
+</select>
+
+<br><br>
+<button onclick="calculateStress()">Calculate Stress</button>
+
+<h3 id="output"></h3>
+
+<script>
+function calculateStress() {
+  let score = parseInt(q1.value);
+  output.innerText = "Stress Level: " + score + " / 10";
+}
+</script>
+
+</body>
+</html>

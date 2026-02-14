@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KyberFit | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- <link rel="stylesheet" href="css/style.css"> -->
+<style>
+    body{
+  font-family:Poppins,sans-serif;
+  margin:0;
+}
+
+.bg{
+  height:100vh;
+  background:linear-gradient(135deg,#1d2671,#c33764);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:0.3s;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.55);
+  padding:70px;
+  border-radius:25px;
+  text-align:center;
+  color:#fff;
+}
+
+.brand{
+  font-size:3.5rem;
+  font-weight:700;
+  background:linear-gradient(135deg,#00e6e6,#ff7eb3);
+  background-clip:text;
+  color:transparent;
+}
+
+.tagline{
+  font-size:1.1rem;
+  opacity:0.85;
+}
+
+.gradient-btn{
+  background:linear-gradient(135deg,#00e6e6,#00c6ff);
+  border:none;
+  padding:12px 35px;
+  border-radius:30px;
+  font-weight:600;
+}
+
+.outline-btn{
+  border:2px solid #ff7eb3;
+  color:#ff7eb3;
+  padding:12px 35px;
+  border-radius:30px;
+  background:none;
+}
+
+.glass-card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  border-radius:25px;
+  color:#fff;
+  animation:fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.form-control{
+  border-radius:12px;
+}
+
+.error{
+  color:#ffb3b3;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+body.modal-open .bg{
+  filter:blur(6px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">
+  <div class="overlay">
+    <h1 class="brand">KyberFit</h1>
+    <p class="tagline">Train Smart • Live Strong</p>
+
+    <div class="mt-4">
+      <button class="btn gradient-btn me-3" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+      <button class="btn outline-btn" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card p-4">
+      <h4 class="text-center mb-3">Login</h4>
+
+      <input id="loginUsername" class="form-control mb-3" placeholder="Username">
+      <input id="loginPassword" type="password" class="form-control mb-3" placeholder="Password">
+
+      <div id="loginError" class="error"></div>
+
+      <button class="btn gradient-btn w-100" onclick="login()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content glass-card p-4">
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <h4 class="text-center mb-3">Create Account</h4>
+
+        <input id="suUsername" class="form-control mb-3" placeholder="Username">
+        <input id="suPassword" type="password" class="form-control mb-3" placeholder="New Password">
+        <input id="suConfirm" type="password" class="form-control mb-3" placeholder="Confirm Password">
+
+        <div id="step1Error" class="error"></div>
+
+        <button type="button" class="btn gradient-btn w-100" onclick="goToStep2()">
+          Enter Details →
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="d-none">
+        <h4 class="text-center mb-3">Personal & Health Info</h4>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <input id="age" type="number" class="form-control" placeholder="Age">
+          </div>
+          <div class="col-md-4 mb-3">
+            <select id="gender" class="form-control">
+              <option value="">Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <input id="dob" type="date" class="form-control">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <input id="height" type="number" class="form-control" placeholder="Height (cm)">
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="weight" type="number" class="form-control" placeholder="Weight (kg)">
+          </div>
+        </div>
+
+        <div id="step2Error" class="error"></div>
+
+        <button type="button" class="btn gradient-btn w-100" onclick="signup()">
+            Create Account
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let signupData = {};
+
+// reset signup steps every time modal opens
+document.addEventListener("DOMContentLoaded", () => {
+  const signupModal = document.getElementById("signupModal");
+
+  signupModal.addEventListener("show.bs.modal", () => {
+    step1.classList.remove("d-none");
+    step2.classList.add("d-none");
+    step1Error.innerText = "";
+    step2Error.innerText = "";
+  });
+});
+
+// STEP 1 → STEP 2
+function goToStep2() {
+  const u = suUsername.value.trim();
+  const p = suPassword.value;
+  const c = suConfirm.value;
+
+  step1Error.innerText = "";
+
+  if (!u || !p || !c) {
+    step1Error.innerText = "All fields are required";
+    return;
+  }
+
+  if (p !== c) {
+    step1Error.innerText = "Passwords do not match";
+    return;
+  }
+
+  signupData.username = u;
+  signupData.password = p;
+
+  step1.classList.add("d-none");
+  step2.classList.remove("d-none");
+}
+
+// FINAL SIGNUP (NEW USER)
+function signup() {
+  step2Error.innerText = "";
+
+  if (!age.value || !gender.value || !dob.value || !height.value || !weight.value) {
+    step2Error.innerText = "Please fill all details";
+    return;
+  }
+
+  const payload = {
+    username: signupData.username,
+    password: signupData.password,
+    age: age.value,
+    gender: gender.value,
+    dob: dob.value,
+    height: height.value,
+    weight: weight.value
+  };
+
+  fetch("http://127.0.0.1:8000/signup/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Signup response:", data);
+
+    if (data.status === "success" || data.success === true) {
+      localStorage.setItem("isNewUser", "true");
+      window.location.href = "/dashboard/";
+    } else {
+      step2Error.innerText = data.message || "Signup failed";
+    }
+  })
+  .catch(() => {
+    step2Error.innerText = "Server error. Try again.";
+  });
+}
+
+
+// LOGIN (OLD USER)
+function login() {
+  loginError.innerText = "";
+
+  if (!loginUsername.value || !loginPassword.value) {
+    loginError.innerText = "Enter username and password";
+    return;
+  }
+
+  // ✅ SEND JSON (because backend uses json.loads)
+  fetch("http://127.0.0.1:8000/login-api/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      username: loginUsername.value,
+      password: loginPassword.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Login response:", data);
+
+    if (data.status === "success") {
+      localStorage.setItem("isNewUser", "false");
+      window.location.href = "/dashboard/";
+    } else {
+      loginError.innerText = data.message || "Invalid credentials";
+    }
+  })
+  .catch(() => {
+    loginError.innerText = "Server error. Try again.";
+  });
+}
+</script>
+</body>
+</html>

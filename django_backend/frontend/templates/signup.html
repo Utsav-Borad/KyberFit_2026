@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KyberFit | Sign Up</title>
+</head>
+<body>
+
+<h2>Create KyberFit Account</h2>
+
+<input id="username" placeholder="Username"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+<input id="dob" type="date"><br><br>
+
+<select id="gender">
+  <option>Male</option>
+  <option>Female</option>
+</select><br><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<script>
+function signup() {
+  fetch("http://127.0.0.1:8000/signup/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: username.value,
+      password: password.value,
+      dob: dob.value,
+      gender: gender.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert("Signup successful");
+    window.location.href = "user_details.html";
+  });
+}
+</script>
+
+</body>
+</html>
