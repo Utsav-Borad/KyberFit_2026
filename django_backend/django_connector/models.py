@@ -17,6 +17,14 @@ class MedicalHistory(models.Model):
     health_condition = models.CharField(max_length=100)
 
 
+class UserPreference(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    goal = models.CharField(max_length=40, default="maintain_fitness")
+    intensity = models.CharField(max_length=10, default="medium")
+    diet_type = models.CharField(max_length=20, default="Vegetarian")
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class HealthRecord(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     record_date = models.DateField()

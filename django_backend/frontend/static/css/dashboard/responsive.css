@@ -1,0 +1,28 @@
+﻿.page-transition {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 11, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.34s ease;
+}
+.page-transition.active { opacity: 1; }
+@media (max-width: 1080px) {
+  .grid-top, .grid-bot, .left-bot, .grid3, .stats-layout { grid-template-columns: 1fr; }
+  .stats-activity, .stats-ring, .stats-right, .stats-body, .stats-calories, .stats-distance { grid-column: auto; grid-row: auto; }
+  .profile-grid, .profile-meta-grid { grid-template-columns: 1fr; }
+  .hero-mini { position: static; margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
+  .mini { width: 100%; }
+  .hero { min-height: 360px; }
+  .hero h1 { font-size: 2.75rem; max-width: 95%; }
+  .hero p { font-size: 1.35rem; }
+  .hero-btn { margin-top: 18px; font-size: 1.1rem; }
+  .hero-members { position: static; margin-top: 12px; }
+  .hero-members strong { font-size: 2rem; }
+  .onboarding-grid { grid-template-columns: 1fr; }
+  .diet-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .diet-grid { grid-template-columns: 1fr; }
+}

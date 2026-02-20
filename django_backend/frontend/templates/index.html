@@ -1,182 +1,667 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>KyberFit | Login</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KyberFit | Home</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<!-- <link rel="stylesheet" href="css/style.css"> -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    body{
-  font-family:Poppins,sans-serif;
-  margin:0;
+:root {
+  --bg: #0f131a;
+  --bg-soft: #151b24;
+  --panel: #1b2330;
+  --line: #2a3444;
+  --text: #f2f7ff;
+  --muted: #d2dced;
+  --brand: #f48d4f;
+  --brand-2: #8d9f5c;
 }
-
-.bg{
-  height:100vh;
-  background:linear-gradient(135deg,#1d2671,#c33764);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  transition:0.3s;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
-
-.overlay{
-  background:rgba(0,0,0,0.55);
-  padding:70px;
-  border-radius:25px;
-  text-align:center;
-  color:#fff;
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(12, 16, 22, 0.62), rgba(12, 16, 22, 0.78)),
+    url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=2100&q=80') center/cover no-repeat;
+  opacity: 0.5;
 }
-
-.brand{
-  font-size:3.5rem;
-  font-weight:700;
-  background:linear-gradient(135deg,#00e6e6,#ff7eb3);
-  background-clip:text;
-  color:transparent;
+.site-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(244, 141, 79, 0.15), transparent 35%),
+    linear-gradient(180deg, rgba(12,16,22,0.85), rgba(12,16,22,0.92));
 }
-
-.tagline{
-  font-size:1.1rem;
-  opacity:0.85;
+.container-main {
+  width: min(1160px, 94%);
+  margin: 0 auto;
 }
-
-.gradient-btn{
-  background:linear-gradient(135deg,#00e6e6,#00c6ff);
+.navbar-main {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(15, 20, 27, 0.96);
+  backdrop-filter: blur(6px);
+}
+.nav-inner {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu a {
+  color: #e7eefb;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all .2s ease;
+}
+.menu a:hover {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+}
+.menu a.active {
+  background: #f1f2f4;
+  color: #161a20;
+}
+.auth-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+.btn-main,
+.btn-ghost {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.btn-main {
+  background: #eef3fb;
+  color: #121720;
+}
+.btn-main:hover { background: #ffffff; color: #11161f; transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent;
+  color: #f2f6fc;
+  border-color: rgba(255,255,255,0.25);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+section {
+  padding: 68px 0 28px;
+}
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+.section-sub {
+  color: var(--muted);
+  max-width: 760px;
+  margin: 0 0 20px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 540px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #121a24;
+  padding: 44px;
+  display: flex;
+  align-items: center;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 18, 25, 0.86) 0%, rgba(13, 18, 25, 0.62) 52%, rgba(13, 18, 25, 0.82) 100%);
+  z-index: 1;
+}
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.94);
+}
+.hero-slide.active {
+  opacity: 0.48;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+  line-height: 1.04;
+  color: #f7fbff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.hero p {
+  margin-top: 14px;
+  margin-bottom: 24px;
+  color: #d0dae8;
+  font-size: 1.15rem;
+  max-width: 620px;
+}
+.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: #eef4fd;
+  padding: 16px;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.08);
+  color: #dce4ef;
+  margin-bottom: 10px;
+  transition: color .2s ease, background-color .2s ease;
+}
+.card:hover .icon {
+  color: #fff;
+  background: rgba(244, 141, 79, 0.22);
+}
+.card h5 { margin: 0 0 8px; font-weight: 700; color: #f1f6ff; }
+.card p { margin: 0; color: #d2dced; }
+.section-title { color: #f2f7ff; }
+.learn-more { color: #f3f8ff; }
+.contact-wrap .card h5 { color: #f8fbff; }
+.contact-wrap .card p { color: #e2eaf7; }
+.contact-wrap .card strong { color: #ffffff; }
+.about-img {
+  min-height: 320px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+}
+.stats {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #17202c;
+  padding: 20px;
+}
+.stat-num { font-size: 2.2rem; font-weight: 800; }
+.stat-label { color: var(--muted); }
+.logo-track-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #17202c;
+  padding: 14px 0;
+}
+.logo-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: logosSlide 22s linear infinite;
+}
+.logo-item {
+  min-width: 160px;
+  height: 56px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #1e2836;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #dbe5f2;
+}
+@keyframes logosSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.learn-more {
+  margin-top: 10px;
+  color: #e8eff9;
+  font-weight: 700;
+  font-size: .92rem;
+}
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+}
+.contact-wrap .form-control,
+.contact-wrap textarea.form-control {
+  border-radius: 14px;
+  border: 1px solid #3e4f68 !important;
+  background: #111b2c !important;
+  color: #f6faff !important;
+}
+.contact-wrap .form-control::placeholder,
+.contact-wrap textarea.form-control::placeholder {
+  color: #9fb3cf !important;
+  opacity: 1 !important;
+}
+.contact-wrap .form-control:focus,
+.contact-wrap textarea.form-control:focus {
+  border-color: #6b86ad !important;
+  background: #132036 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(107, 134, 173, 0.18) !important;
+}
+.contact-info-card {
+  position: relative;
+  overflow: hidden;
+}
+.contact-info-card::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  right: -90px;
+  top: -90px;
+  background: radial-gradient(circle, rgba(244,141,79,0.25), transparent 70%);
+  pointer-events: none;
+}
+.contact-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.contact-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.contact-item i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244,141,79,0.16);
+  color: #ffd8bf;
+  font-size: 1rem;
+  flex: 0 0 auto;
+}
+.contact-label {
+  color: #c6d4e9;
+  font-size: 0.82rem;
+  letter-spacing: 0.2px;
+  margin-bottom: 2px;
+}
+.contact-value {
+  color: #f4f8ff;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.contact-foot {
+  margin-top: 14px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(141,159,92,0.35);
+  background: rgba(141,159,92,0.12);
+  color: #eef7dc;
+  font-weight: 600;
+}
+.form-control,
+textarea.form-control {
+  border-radius: 12px;
+  border: 1px solid #3a4556;
+  background: #151c26;
+  color: #f1f6ff;
+}
+.form-control:focus,
+textarea.form-control:focus {
+  border-color: #6a7b93;
+  background: #151c26;
+  color: #fff;
+  box-shadow: none;
+}
+.submit-status {
+  opacity: 0;
+  transform: translateY(6px);
+  color: #bfe3c6;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.submit-status.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+footer {
+  padding: 30px 0 50px;
+  color: #aab7ca;
+  text-align: center;
+}
+.modal-content {
+  background: #1a2330;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: #eef3fb;
+}
+.modal-content h4 { color: #f8fbff; }
+.modal-content .form-control,
+.modal-content .form-select {
+  color: #f6faff !important;
+  background: #131b26 !important;
+  border-color: #3f4b5f !important;
+}
+.modal-content .form-control::placeholder { color: #bfcde1 !important; opacity: 1; }
+.modal-content .btn-main {
+  background: #eef3fb;
+  color: #0f1621;
+}
+.modal-content .btn-main:hover {
+  background: #ffffff;
+  color: #0c1420;
+}
+.modal-content .btn-ghost {
+  color: #eff5ff;
+  border-color: rgba(238, 245, 255, 0.45);
+}
+.modal-content .btn-ghost:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.14);
+}
+.password-wrap{ position:relative; }
+.password-wrap .form-control{ padding-right:48px; }
+.password-toggle{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
   border:none;
-  padding:12px 35px;
-  border-radius:30px;
-  font-weight:600;
+  background:transparent;
+  color:#dbe5f5;
+  width:34px;
+  height:34px;
+  border-radius:50%;
 }
-
-.outline-btn{
-  border:2px solid #ff7eb3;
-  color:#ff7eb3;
-  padding:12px 35px;
-  border-radius:30px;
-  background:none;
+.password-toggle:hover{ color:#fff; background:rgba(255,255,255,.12); }
+.error { color: #ffb9b9; text-align: center; margin-bottom: 8px; }
+@media (max-width: 992px) {
+  .menu { display: none; }
+  .hero { min-height: 460px; padding: 30px; }
+  .grid-2, .contact-wrap { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
 }
-
-.glass-card{
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(20px);
-  border-radius:25px;
-  color:#fff;
-  animation:fadeUp 0.4s ease;
+@media (max-width: 640px) {
+  .auth-actions { width: 100%; }
+  .auth-actions .btn { flex: 1; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
 }
-
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(15px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-.form-control{
-  border-radius:12px;
-}
-
-.error{
-  color:#ffb3b3;
-  text-align:center;
-  margin-bottom:10px;
-}
-
-body.modal-open .bg{
-  filter:blur(6px);
-}
-
 </style>
 </head>
-
 <body>
+<div class="site-bg"></div>
+<div class="site-overlay"></div>
 
-<!-- BACKGROUND -->
-<div class="bg">
-  <div class="overlay">
-    <h1 class="brand">KyberFit</h1>
-    <p class="tagline">Train Smart • Live Strong</p>
-
-    <div class="mt-4">
-      <button class="btn gradient-btn me-3" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-      <button class="btn outline-btn" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+<nav class="navbar-main">
+  <div class="container-main nav-inner">
+    <a class="brand" href="/"><span class="brand-dot"></span><span>KyberFit</span></a>
+    <div class="menu" id="menuLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about-us">About Us</a>
+      <a href="#services-page">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="auth-actions">
+      <button class="btn btn-main" data-bs-toggle="modal" data-bs-target="#loginModal">Get Started</button>
     </div>
   </div>
-</div>
+</nav>
 
-<!-- LOGIN MODAL -->
+<main class="container-main">
+  <section id="home" class="reveal">
+    <div class="hero">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1583500178450-e59e4309b57d?auto=format&fit=crop&w=1900&q=80');"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=1900&q=80');"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1594737625785-cb6c0f86dce4?auto=format&fit=crop&w=1900&q=80');"></div>
+      </div>
+      <div class="hero-content">
+        <h1>Fitness and Health Analytics for Everyday Progress</h1>
+        <p>KyberFit helps you track activity, nutrition, sleep, and stress with practical analytics designed for daily decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-preview" class="reveal">
+    <h2 class="section-title">About KyberFit</h2>
+    <p class="section-sub">We are focused on making health tracking simple and effective. Our platform turns scattered health data into clear actions users can follow daily.</p>
+    <div class="grid-2">
+      <article class="card reveal contact-info-card">
+        <h5>Who We Are</h5>
+        <p>KyberFit is a fitness and health analytics platform built to support long-term habits with clear visual insights and structured routines.</p>
+        <p style="margin-top:10px;">From beginners to active users, we help everyone follow meaningful progress with less confusion.</p>
+      </article>
+      <div class="about-img reveal"></div>
+    </div>
+  </section>
+
+  <section id="services-preview" class="reveal">
+    <h2 class="section-title">Service Highlights</h2>
+    <div class="grid-3">
+      <article class="card reveal"><div class="icon"><i class="bi bi-activity"></i></div><h5>Health Dashboard</h5><p>Track BMI, heart rate, sleep, and stress in one place.</p></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-calendar-check"></i></div><h5>Activity Scheduling</h5><p>Day-wise planning to keep your weekly routine on track.</p></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-egg-fried"></i></div><h5>Diet Planning</h5><p>Simple meal guidance with better nutrition consistency.</p></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-moon-stars"></i></div><h5>Sleep Insights</h5><p>Understand sleep quality and improve recovery patterns.</p></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-clipboard2-pulse"></i></div><h5>Stress Quiz</h5><p>Quick self-assessment with practical coping suggestions.</p></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-graph-up-arrow"></i></div><h5>Progress Reports</h5><p>Visual trend reports to measure weekly growth.</p></article>
+    </div>
+  </section>
+
+  <section id="statistics" class="reveal">
+    <h2 class="section-title">Our Impact</h2>
+    <div class="stats grid-4">
+      <div><div class="stat-num" data-counter="{{ impact.active_users|default:0 }}">0</div><div class="stat-label">Active Users</div></div>
+      <div><div class="stat-num" data-counter="{{ impact.workouts_tracked|default:0 }}">0</div><div class="stat-label">Workouts Tracked</div></div>
+      <div><div class="stat-num" data-counter="{{ impact.health_records|default:0 }}">0</div><div class="stat-label">Health Records Logged</div></div>
+      <div><div class="stat-num" data-counter="{{ impact.years_growth|default:1 }}">0</div><div class="stat-label">Years of Product Growth</div></div>
+    </div>
+  </section>
+
+  <section id="cta" class="reveal">
+    <div class="card" style="padding:24px; background:#1a2330;">
+      <h3 style="margin:0 0 8px;">Start your health analytics journey with KyberFit</h3>
+      <p style="margin:0 0 16px; color:var(--muted);">Create your account and get personalized, data-driven guidance.</p>
+    </div>
+  </section>
+
+  <section id="about-us" class="reveal">
+    <h2 class="section-title">About Us</h2>
+    <div class="grid-3">
+      <article class="card reveal"><h5>Company Introduction</h5><p>KyberFit is built to simplify wellness tracking and make everyday health decisions actionable for users of every experience level.</p></article>
+      <article class="card reveal"><h5>Mission</h5><p>Deliver practical fitness and wellness guidance powered by clear analytics and consistent routines.</p></article>
+      <article class="card reveal"><h5>Vision</h5><p>Become the most trusted daily platform for balanced health management.</p></article>
+    </div>
+  </section>
+
+  <section id="services-page" class="reveal">
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">Explore detailed service categories designed for a complete wellness workflow.</p>
+    <div class="grid-3">
+      <article class="card reveal"><div class="icon"><i class="bi bi-clipboard-data"></i></div><h5>Assessment & Profile</h5><p>Personal profile setup, baseline metrics, and tailored initial recommendations.</p><div class="learn-more">Learn more</div></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-bicycle"></i></div><h5>Activity Management</h5><p>Exercise library, daily schedules, and completion status for better consistency.</p><div class="learn-more">Learn more</div></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-apple"></i></div><h5>Diet Guidance</h5><p>Meal planning and nutrition suggestions to match your goals and routine.</p><div class="learn-more">Learn more</div></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-moon"></i></div><h5>Sleep Analytics</h5><p>Sleep trend tracking with practical suggestions for better recovery.</p><div class="learn-more">Learn more</div></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-heart-pulse"></i></div><h5>Stress Monitoring</h5><p>Quiz-based stress insights and recommendations to reduce daily overload.</p><div class="learn-more">Learn more</div></article>
+      <article class="card reveal"><div class="icon"><i class="bi bi-bar-chart-line"></i></div><h5>Progress Insights</h5><p>Weekly trends and summary analytics to evaluate continuous improvement.</p><div class="learn-more">Learn more</div></article>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-wrap">
+      <article class="card reveal">
+        <h5 style="margin-bottom:12px;">Send us a message</h5>
+        <form id="contactForm">
+          <div class="mb-2"><input class="form-control" name="name" placeholder="Name" required></div>
+          <div class="mb-2"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+          <div class="mb-2"><input class="form-control" name="subject" placeholder="Subject" required></div>
+          <div class="mb-2"><textarea class="form-control" rows="4" name="message" placeholder="Message" required></textarea></div>
+          <button id="contactSubmit" class="btn btn-main" type="submit">
+            <span id="contactText">Submit</span>
+            <span id="contactSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+          <div id="contactSuccess" class="submit-status mt-2">Message sent successfully. Our team will contact you soon.</div>
+        </form>
+      </article>
+      <article class="card reveal">
+        <h5 style="margin-bottom:12px;">Contact Information</h5>
+        <div class="contact-list">
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">support@kyberfit.in</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">+91 98765 43210</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">Ahmedabad, Gujarat, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-foot">Average response time: within 24 hours.</div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container-main">&copy; 2026 KyberFit. All rights reserved.</div>
+</footer>
+
 <div class="modal fade" id="loginModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content glass-card p-4">
+    <div class="modal-content p-4">
       <h4 class="text-center mb-3">Login</h4>
-
       <input id="loginUsername" class="form-control mb-3" placeholder="Username">
-      <input id="loginPassword" type="password" class="form-control mb-3" placeholder="Password">
-
+      <div class="password-wrap mb-3">
+        <input id="loginPassword" type="password" class="form-control" placeholder="Password">
+        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+      </div>
       <div id="loginError" class="error"></div>
-
-      <button class="btn gradient-btn w-100" onclick="login()">Login</button>
+      <button class="btn btn-main w-100" onclick="login()">Login</button>
+      <button class="btn btn-ghost w-100 mt-2" data-bs-target="#signupModal" data-bs-toggle="modal" data-bs-dismiss="modal">New user? Create account</button>
     </div>
   </div>
 </div>
 
-<!-- SIGNUP MODAL -->
 <div class="modal fade" id="signupModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content glass-card p-4">
-
-      <!-- STEP 1 -->
+    <div class="modal-content p-4">
       <div id="step1">
         <h4 class="text-center mb-3">Create Account</h4>
-
         <input id="suUsername" class="form-control mb-3" placeholder="Username">
-        <input id="suPassword" type="password" class="form-control mb-3" placeholder="New Password">
-        <input id="suConfirm" type="password" class="form-control mb-3" placeholder="Confirm Password">
-
+        <div class="password-wrap mb-3">
+          <input id="suPassword" type="password" class="form-control" placeholder="New Password">
+          <button type="button" class="password-toggle" onclick="togglePassword('suPassword', this)" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+        </div>
+        <div class="password-wrap mb-3">
+          <input id="suConfirm" type="password" class="form-control" placeholder="Confirm Password">
+          <button type="button" class="password-toggle" onclick="togglePassword('suConfirm', this)" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+        </div>
         <div id="step1Error" class="error"></div>
-
-        <button type="button" class="btn gradient-btn w-100" onclick="goToStep2()">
-          Enter Details →
-        </button>
+        <button type="button" class="btn btn-main w-100" onclick="goToStep2()">Enter Details</button>
       </div>
 
-      <!-- STEP 2 -->
       <div id="step2" class="d-none">
         <h4 class="text-center mb-3">Personal & Health Info</h4>
-
         <div class="row">
-          <div class="col-md-4 mb-3">
-            <input id="age" type="number" class="form-control" placeholder="Age">
-          </div>
+          <div class="col-md-4 mb-3"><input id="age" type="number" class="form-control" placeholder="Age"></div>
           <div class="col-md-4 mb-3">
             <select id="gender" class="form-control">
               <option value="">Gender</option>
-              <option>Male</option>
-              <option>Female</option>
-              <option>Other</option>
+              <option>Male</option><option>Female</option><option>Other</option>
             </select>
           </div>
-          <div class="col-md-4 mb-3">
-            <input id="dob" type="date" class="form-control">
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <input id="height" type="number" class="form-control" placeholder="Height (cm)">
-          </div>
-          <div class="col-md-6 mb-3">
-            <input id="weight" type="number" class="form-control" placeholder="Weight (kg)">
-          </div>
+          <div class="col-md-4 mb-3"><input id="dob" type="date" class="form-control"></div>
+          <div class="col-md-6 mb-3"><input id="height" type="number" class="form-control" placeholder="Height (cm)"></div>
+          <div class="col-md-6 mb-3"><input id="weight" type="number" class="form-control" placeholder="Weight (kg)"></div>
         </div>
-
         <div id="step2Error" class="error"></div>
-
-        <button type="button" class="btn gradient-btn w-100" onclick="signup()">
-            Create Account
-        </button>
-
+        <button type="button" class="btn btn-main w-100" onclick="signup()">Create Account</button>
       </div>
-
     </div>
   </div>
 </div>
@@ -185,52 +670,123 @@ body.modal-open .bg{
 <script>
 let signupData = {};
 
-// reset signup steps every time modal opens
-document.addEventListener("DOMContentLoaded", () => {
-  const signupModal = document.getElementById("signupModal");
+function togglePassword(inputId, btn){
+  const input = document.getElementById(inputId);
+  const icon = btn.querySelector('i');
+  if(!input || !icon) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+}
 
-  signupModal.addEventListener("show.bs.modal", () => {
-    step1.classList.remove("d-none");
-    step2.classList.add("d-none");
-    step1Error.innerText = "";
-    step2Error.innerText = "";
+document.addEventListener('DOMContentLoaded', () => {
+  const signupModal = document.getElementById('signupModal');
+  signupModal.addEventListener('show.bs.modal', () => {
+    step1.classList.remove('d-none');
+    step2.classList.add('d-none');
+    step1Error.innerText = '';
+    step2Error.innerText = '';
   });
+
+  const revealItems = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  revealItems.forEach((el) => revealObserver.observe(el));
+
+  const navLinks = document.querySelectorAll('#menuLinks a');
+  const sections = Array.from(navLinks).map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const setActiveLink = () => {
+    let currentId = 'home';
+    sections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 120) currentId = sec.id;
+    });
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+  };
+  window.addEventListener('scroll', setActiveLink, { passive: true });
+  setActiveLink();
+
+  const statSection = document.getElementById('statistics');
+  let counterStarted = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !counterStarted) {
+        counterStarted = true;
+        document.querySelectorAll('[data-counter]').forEach((el) => animateCounter(el, parseInt(el.dataset.counter, 10)));
+      }
+    });
+  }, { threshold: 0.35 });
+  counterObserver.observe(statSection);
+
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('contactSubmit');
+    const text = document.getElementById('contactText');
+    const spinner = document.getElementById('contactSpinner');
+    const success = document.getElementById('contactSuccess');
+
+    btn.disabled = true;
+    text.textContent = 'Sending';
+    spinner.classList.remove('d-none');
+    success.classList.remove('show');
+
+    setTimeout(() => {
+      btn.disabled = false;
+      text.textContent = 'Submit';
+      spinner.classList.add('d-none');
+      success.classList.add('show');
+      contactForm.reset();
+    }, 1200);
+  });
+
+  const heroSlides = document.querySelectorAll('.hero-slide');
+  let activeSlide = 0;
+  if (heroSlides.length > 1) {
+    setInterval(() => {
+      heroSlides[activeSlide].classList.remove('active');
+      activeSlide = (activeSlide + 1) % heroSlides.length;
+      heroSlides[activeSlide].classList.add('active');
+    }, 4200);
+  }
 });
 
-// STEP 1 → STEP 2
+function animateCounter(el, target) {
+  let current = 0;
+  const steps = 40;
+  const increment = Math.max(1, Math.ceil(target / steps));
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = target >= 1000 ? current.toLocaleString('en-US') : current;
+  }, 24);
+}
+
 function goToStep2() {
   const u = suUsername.value.trim();
   const p = suPassword.value;
   const c = suConfirm.value;
-
-  step1Error.innerText = "";
-
-  if (!u || !p || !c) {
-    step1Error.innerText = "All fields are required";
-    return;
-  }
-
-  if (p !== c) {
-    step1Error.innerText = "Passwords do not match";
-    return;
-  }
-
+  step1Error.innerText = '';
+  if (!u || !p || !c) { step1Error.innerText = 'All fields are required'; return; }
+  if (p !== c) { step1Error.innerText = 'Passwords do not match'; return; }
   signupData.username = u;
   signupData.password = p;
-
-  step1.classList.add("d-none");
-  step2.classList.remove("d-none");
+  step1.classList.add('d-none');
+  step2.classList.remove('d-none');
 }
 
-// FINAL SIGNUP (NEW USER)
 function signup() {
-  step2Error.innerText = "";
-
+  step2Error.innerText = '';
   if (!age.value || !gender.value || !dob.value || !height.value || !weight.value) {
-    step2Error.innerText = "Please fill all details";
+    step2Error.innerText = 'Please fill all details';
     return;
   }
-
   const payload = {
     username: signupData.username,
     password: signupData.password,
@@ -241,64 +797,48 @@ function signup() {
     weight: weight.value
   };
 
-  fetch("http://127.0.0.1:8000/signup/", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
+  fetch('http://127.0.0.1:8000/signup/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   })
   .then(res => res.json())
   .then(data => {
-    console.log("Signup response:", data);
-
-    if (data.status === "success" || data.success === true) {
-      localStorage.setItem("isNewUser", "true");
-      window.location.href = "/dashboard/";
+    if (data.status === 'success' || data.success === true) {
+      localStorage.setItem('isNewUser', 'true');
+      localStorage.setItem('username', payload.username);
+      if (data.user_id) localStorage.setItem('user_id', data.user_id);
+      window.location.href = '/dashboard/';
     } else {
-      step2Error.innerText = data.message || "Signup failed";
+      step2Error.innerText = data.message || 'Signup failed';
     }
   })
-  .catch(() => {
-    step2Error.innerText = "Server error. Try again.";
-  });
+  .catch(() => { step2Error.innerText = 'Server error. Try again.'; });
 }
 
-
-// LOGIN (OLD USER)
 function login() {
-  loginError.innerText = "";
-
+  loginError.innerText = '';
   if (!loginUsername.value || !loginPassword.value) {
-    loginError.innerText = "Enter username and password";
+    loginError.innerText = 'Enter username and password';
     return;
   }
-
-  // ✅ SEND JSON (because backend uses json.loads)
-  fetch("http://127.0.0.1:8000/login-api/", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      username: loginUsername.value,
-      password: loginPassword.value
-    })
+  fetch('http://127.0.0.1:8000/login-api/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: loginUsername.value, password: loginPassword.value })
   })
   .then(res => res.json())
   .then(data => {
-    console.log("Login response:", data);
-
-    if (data.status === "success") {
-      localStorage.setItem("isNewUser", "false");
-      window.location.href = "/dashboard/";
+    if (data.status === 'success') {
+      localStorage.setItem('isNewUser', data.is_new_user ? 'true' : 'false');
+      localStorage.setItem('username', loginUsername.value);
+      if (data.user_id) localStorage.setItem('user_id', data.user_id);
+      window.location.href = '/dashboard/';
     } else {
-      loginError.innerText = data.message || "Invalid credentials";
+      loginError.innerText = data.message || 'Invalid credentials';
     }
   })
-  .catch(() => {
-    loginError.innerText = "Server error. Try again.";
-  });
+  .catch(() => { loginError.innerText = 'Server error. Try again.'; });
 }
 </script>
 </body>

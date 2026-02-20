@@ -1,505 +1,622 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>KyberFit – Dashboard</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<!-- <link rel="stylesheet" href="css/dashboard.css" -->
-<style>
-body {
-  background: #0f0f0f;
-  font-family: 'Poppins', sans-serif;
-  color: #f5f5f5;
-  min-height: 100vh;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 300px;
-  height: 300px;
-  background: url("https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=400&q=60");
-  background-size: cover;
-  opacity: 0.05;
-  filter: grayscale(100%);
-  z-index: -1;
-}
-
-.page{ display:none; animation:fade .5s ease; }
-.page.active{ display:block; }
-
-@keyframes fade{
-  from{opacity:0; transform:translateY(15px)}
-  to{opacity:1; transform:translateY(0)}
-}
-
-.navbar{
-  background:rgba(0,0,0,.6);
-  backdrop-filter:blur(10px);
-}
-
-.custom-navbar {
-  background: #111111;
-  border-bottom: 1px solid #1f1f1f;
-}
-
-.brand-logo {
-  font-weight: 700;
-  font-size: 1.8rem;
-  color: #ffffff;
-  letter-spacing: 1px;
-}
-
-.nav-links .nav-link {
-  color: #9c9c9c;
-  font-weight: 500;
-  margin-left: 24px;
-  transition: 0.3s ease;
-}
-
-.nav-links .nav-link:hover {
-  color: #ffffff;
-}
-
-.nav-links .nav-link.active {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-
-.nav-links .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(135deg,#00f5ff,#a855f7);
-  transition: 0.3s ease;
-}
-
-.nav-links .nav-link:hover::after,
-.nav-links .nav-link.active::after {
-  width: 100%;
-}
-
-.card-glass {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(25px);
-  border-radius: 18px;
-  padding: 25px;
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: 0.4s ease;
-}
-
-.card-glass:hover {
-  transform: translateY(-8px);
-  box-shadow:
-    0 20px 40px rgba(0,0,0,0.5),
-    0 0 30px rgba(0,245,255,0.15);
-}
-
-.gradient-btn{
-  background:linear-gradient(135deg,#00e6e6,#00c6ff);
-  border:none;
-  padding:12px 25px;
-  border-radius:30px;
-  font-weight:600;
-}
-
-.stress-btn {
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  padding: 10px 24px;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: 0.3s ease;
-}
-
-.stress-btn:hover {
-  background: #d9d9d9;
-}
-
-
-.stress-btn:hover {
-  box-shadow: 0 0 20px rgba(0,245,255,0.5);
-  transform: translateY(-2px);
-}
-
-.card-glass{
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(15px);
-  border-radius: 20px;
-  padding: 25px;
-  transition: 0.3s ease;
-}
-
-.card-glass:hover{
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-}
-
-h2{
-  font-weight:600;
-  letter-spacing:1px;
-}
-
-img {
-  max-height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-  filter: grayscale(20%) contrast(105%);
-}
-
-.dashboard-card{
-  position: relative;
-  overflow: hidden;
-  transition: 0.4s ease;
-  border: 1px solid rgba(255,255,255,0.05);
-}
-
-.dashboard-card:hover{
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-}
-
-.dashboard-card::before{
-  content:"";
-  position:absolute;
-  top:-50%;
-  left:-50%;
-  width:200%;
-  height:200%;
-  background: radial-gradient(circle, rgba(0,245,255,0.15), transparent 70%);
-  transform: rotate(25deg);
-}
-
-.card-icon{
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.counter {
-  font-weight: 700;
-  font-size: 2rem;
-  color: #ffffff;
-}
-
-.modal-content {
-  background: #1c1c1c !important;
-  color: #ffffff;
-}
-
-.form-control {
-  background: #2a2a2a;
-  border: 1px solid #3a3a3a;
-  color: #ffffff;
-}
-
-.form-control:focus {
-  background: #2a2a2a;
-  color: #ffffff;
-  border-color: #555;
-  box-shadow: none;
-}
-
-select option {
-  background: #2a2a2a;
-  color: #ffffff;
-}
-
-</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KyberFit Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
 </head>
-
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark custom-navbar px-4">
-  <div class="container-fluid">
-    <a class="navbar-brand brand-logo" href="#">KyberFit</a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-      <ul class="navbar-nav nav-links">
-        <li class="nav-item">
-          <a class="nav-link active" href="#" onclick="navigate(event,'dashboard')">Dashboard</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" onclick="navigate(event,'exercise')">Exercise</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" onclick="navigate(event,'diet')">Diet</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" onclick="navigate(event,'schedule')">Schedule</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" onclick="navigate(event,'profile')">Profile</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" onclick="navigate(event,'stress')">Stress</a>
-        </li>
-      </ul>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="/dashboard/"><span class="brand-dot"></span><span>KyberFit</span></a>
+    <nav class="nav-main" id="navMain">
+      <a class="active" href="#" onclick="navTo(event,'dashboard')">Dashboard</a>
+      <a href="#" onclick="navTo(event,'statistics')">Statistics</a>
+      <a href="#" onclick="navTo(event,'exercise')">Exercises</a>
+      <a href="#" onclick="navTo(event,'schedule')">Schedule</a>
+      <a href="#" onclick="navTo(event,'diet')">Diet</a>
+      <a href="#" onclick="navTo(event,'stress')">Stress</a>
+    </nav>
+    <div class="tools">
+      <a id="profileTool" class="tool" href="#" onclick="openProfile(event)">Profile</a>
     </div>
-  </div>
-</nav>
+  </header>
 
-<!-- DASHBOARD -->
-<div id="dashboard" class="page active container mt-5">
-  <div class="d-flex justify-content-between align-items-center">
-    <h2>Dashboard Overview</h2>
-    <button class="stress-btn" data-bs-toggle="modal" data-bs-target="#stressModal">
-      Check Stress Level
-    </button>
-  </div>
+  <section id="dashboard" class="page active">
+    <div class="grid-top">
+      <article class="hero">
+        <h1>Your Daily Health Snapshot</h1>
+        <p>Boost focus, sleep and balance</p>
+        <button id="heroOnboardBtn" class="hero-btn" type="button" onclick="openOnboardingModal()">Complete Setup</button>
+        <div class="hero-members">Join program with<br><strong id="memberCount">0</strong> Members</div>
+        <div class="hero-mini">
+          <div class="mini"><div>Calories</div><div class="num" id="dashCalories">--</div><small>Latest value</small></div>
+          <div class="mini"><div>Heart Rate</div><div class="num" id="dashHeart">--</div><small>Latest bpm</small></div>
+          <div class="mini"><div>Steps</div><div class="num" id="dashSteps">--</div><small>Last 7 days</small></div>
+        </div>
+      </article>
 
-  <div class="row g-4 mt-4">
-    <div class="col-md-3">
-      <div class="card-glass dashboard-card text-center">
-        <div class="card-icon">🧮</div>
-        <h6>BMI</h6>
-        <h2 id="bmi" class="counter">--</h2>
+      <article class="card">
+        <div class="head"><h3>Stress Level</h3><span>...</span></div>
+        <h2 id="stressHeadline" style="margin-top:16px">--</h2>
+        <p class="muted">Current Level</p>
+        <div class="graph-wrap" style="margin-top:8px"><canvas id="stressGraphImg" class="graph-canvas" aria-label="Stress graph"></canvas></div>
+      </article>
+    </div>
+
+    <div class="grid-bot">
+      <div class="left-bot">
+        <article class="card sleep-card" onclick="openSleepDetails()">
+          <div class="head"><div class="d-flex align-items-center gap-2"><span class="metric-icon">Z</span><h3 style="margin:0">Sleep</h3></div><span>...</span></div>
+          <div class="big" id="sleepMain">--</div>
+          <div class="split">
+            <div><strong id="sleepQuality">--</strong><span class="muted">Quality</span></div>
+            <div><strong style="color:#55d3a0" id="sleepDelta">--</strong><span class="muted">Trend</span></div>
+            <div><strong id="dashBmi">0.0</strong><span class="muted">BMI</span></div>
+          </div>
+          <div class="graph-wrap mt-3"><canvas id="sleepGraphImg" class="graph-canvas" aria-label="Sleep trend graph"></canvas></div>
+        </article>
+
+        <article class="card">
+          <div class="head"><h3 style="margin:0">Walking for the last 7 weeks</h3><span>...</span></div>
+          <div class="muted mt-2">Avg per day (last 7 records)</div>
+          <div class="big"><span id="weeklySteps">0</span> <span class="muted" style="font-size:1.2rem">steps</span></div>
+          <div class="graph-wrap mt-2"><canvas id="stepsGraphImg" class="graph-canvas" aria-label="Steps graph"></canvas></div>
+        </article>
+      </div>
+
+      <div class="d-grid gap-3">
+        <article class="card">
+          <h5>Today's Special Meals</h5>
+          <p id="mealText">Paneer wrap with salad and mint yogurt.</p>
+          <p class="mb-0">Health Score: <span id="healthScore">0</span>/100</p>
+        </article>
+        <article id="waterCard" class="card water-card">
+          <div class="head"><h3 style="margin:0">Water Intake</h3><strong id="waterLiters">0 L</strong></div>
+          <div class="water-sub">Avg per day (last 7 records)</div>
+          <div class="water-track"><div id="waterFill" class="water-fill"></div></div>
+          <div class="water-stats">
+            <span>Target 3.0L</span>
+            <span id="waterPercent">0%</span>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="col-md-3">
-      <div class="card-glass dashboard-card text-center">
-        <div class="card-icon">😴</div>
-        <h6>Sleep</h6>
-        <h2 id="sleep" class="counter">--</h2>
+  <section id="sleep-details" class="page">
+    <div class="section-title">Dashboard / Sleep Details</div>
+    <div class="sleep-grid-top">
+      <article class="card">
+        <div class="head"><div class="d-flex align-items-center gap-2"><span class="metric-icon">Zz</span><h3 style="margin:0">Sleep</h3></div><span>...</span></div>
+        <div class="split mt-2">
+          <div><strong id="sleepDetailHours">--</strong><div class="muted">Time Sleep</div></div>
+          <div><strong id="sleepDetailQuality">--</strong><div class="muted">Quality</div></div>
+          <div><strong id="sleepDetailTrend">--</strong><div class="muted">Than Yesterday</div></div>
+        </div>
+        <div class="graph-wrap mt-3"><canvas id="sleepDetailGraph" class="graph-canvas" aria-label="Sleep detail graph"></canvas></div>
+        <div class="sleep-axis"><span id="sleepRangeStart">Start --</span><span id="sleepRangeEnd">End --</span></div>
+      </article>
+      <article class="card sleep-side-photo">
+        <div class="overlay">
+          <div class="muted">Today Sleep Time</div>
+          <h2 id="sleepTodayDuration" style="margin:2px 0 8px">--</h2>
+          <div><span class="sleep-badge" id="sleepQualityBadge">--</span> <span class="muted ms-1">From latest records</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="sleep-grid-bottom">
+      <article class="card">
+        <div class="head"><h3 style="margin:0">Sleep History</h3><span class="muted">Last Sleep Quality <span id="sleepHistoryQuality" class="sleep-badge ms-1">--</span></span></div>
+        <p class="muted mt-1 mb-1">Your sleep records</p>
+        <ul id="sleepHistoryList" class="sleep-history-list"></ul>
+      </article>
+      <article class="card">
+        <div class="head"><h3 style="margin:0">Heart Rate</h3><span class="muted">Avg. <span id="sleepHeartRate">--</span> bpm</span></div>
+        <p class="muted">Night trend</p>
+        <div class="graph-wrap"><canvas id="sleepHeartCanvas" class="graph-canvas" aria-label="Sleep heart chart"></canvas></div>
+      </article>
+      <article class="card">
+        <h3 style="margin:0">Sleep Timer</h3>
+        <p class="muted">Timer for sleep</p>
+        <div class="sleep-timer-gauge">
+          <div class="gauge-ticks"></div>
+          <div id="sleepTimerValue" class="gauge-time">--:--</div>
+          <div class="gauge-caption">Wake Up</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="statistics" class="page">
+    <h2 class="section-title">Statistics</h2>
+    <div class="stats-layout">
+      <article class="card stats-card stats-main stats-activity">
+        <div class="head"><h3 style="margin:0">Activity</h3><span>...</span></div>
+        <div class="stats-kpi mt-2"><span id="statsChangePct">+0%</span></div>
+        <div class="stats-note">This week tracking compared to previous period.</div>
+        <div class="graph-wrap mt-2"><canvas id="statsStepsGraph" class="graph-canvas stats-canvas" aria-label="Activity graph"></canvas></div>
+      </article>
+
+      <article class="card stats-card stats-ring">
+        <div class="head"><h3 style="margin:0">Workout Goals</h3><span>...</span></div>
+        <div class="ring-wrap position-relative">
+          <div id="goalRing" class="ring-progress"></div>
+          <div class="ring-center">
+            <div id="goalPercent" style="font-size:2rem;font-weight:800;">0%</div>
+            <div class="muted">Completed</div>
+          </div>
+        </div>
+        <p class="text-center mt-2 mb-0" id="goalMessage">Keep pushing to reach your goal.</p>
+      </article>
+
+      <div class="stats-col stats-right">
+        <article class="card stats-card">
+          <div class="head"><h4 style="margin:0">Health Score</h4><span>...</span></div>
+          <div class="stats-mini-kpi"><span id="statsHealthScore">0</span>%</div>
+          <div class="score-track mt-2"><div id="statsHealthFill" class="score-fill"></div></div>
+          <p class="muted mt-2 mb-0">Based on sleep, stress, BMI, hydration and activity.</p>
+        </article>
+        <article class="card stats-card">
+          <div class="head"><h4 style="margin:0">Heart Beat</h4><span>...</span></div>
+          <div class="stats-mini-kpi"><span id="statsHeart">--</span> <span class="muted" style="font-size:1rem">bpm</span></div>
+          <div class="graph-wrap mt-2"><canvas id="statsHeartMini" class="graph-canvas stats-canvas" aria-label="Heart beat graph"></canvas></div>
+        </article>
+      </div>
+
+      <article class="card stats-card stats-body">
+        <h4 style="margin:0">Body Metrics</h4>
+        <div class="body-metric-grid">
+          <div class="body-metric-item">
+            <span class="muted">Current BMI</span>
+            <div id="statsBmi" class="stats-mini-kpi">0.0</div>
+          </div>
+          <div class="body-metric-item">
+            <span class="muted">Average Sleep</span>
+            <div id="statsSleep" class="stats-mini-kpi">0.0h</div>
+          </div>
+          <div class="body-metric-item">
+            <span class="muted">Total Steps</span>
+            <div id="statsWeekly" class="stats-mini-kpi">0</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card stats-card stats-calories">
+        <div class="head"><h4 style="margin:0">Calories Analysis</h4><span class="muted">Weekly</span></div>
+        <div class="cal-strip mt-2"><span></span><span></span><span></span><span></span></div>
+        <div class="cal-row mt-2">
+          <span>Avg Calories</span>
+          <strong><span id="statsCaloriesAvg">0</span> kcal</strong>
+        </div>
+        <div class="cal-row">
+          <span class="muted">Goal</span>
+          <strong><span id="statsCaloriesGoal">2100</span> kcal</strong>
+        </div>
+        <div class="cal-row">
+          <span class="muted">Sleep Efficiency</span>
+          <strong id="statsSleepEff">0%</strong>
+        </div>
+        <div class="cal-row">
+          <span class="muted">Stress Balance</span>
+          <strong id="statsStressEff">0%</strong>
+        </div>
+      </article>
+
+      <article class="card stats-card distance-card stats-distance">
+        <div style="font-size:2.8rem;font-weight:800;line-height:1"><span id="statsDistanceKm">0.00</span> <span style="font-size:1.1rem">km</span></div>
+        <p class="mt-2 mb-0">Total distance walked (last 7 records)</p>
+        <button class="btn btn-light rounded-pill mt-3">View Activity</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="exercise" class="page">
+    <h2 class="section-title">Exercises</h2>
+    <article id="exercisePanel" class="card table-wrap exercise-shell">
+      <div class="head">
+        <h3 style="margin:0">Exercises</h3>
+        <div class="exercise-tools">
+          <input id="exSearch" class="exercise-input" type="text" placeholder="Search for exercises" />
+          <select id="exStatusFilter" class="exercise-select">
+            <option value="all">Status</option>
+            <option value="completed">Completed</option>
+            <option value="inprogress">Inprogress</option>
+            <option value="skipped">Skipped</option>
+            <option value="not started">Not Started</option>
+          </select>
+        </div>
+      </div>
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercises Name</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Weight</th><th>Calories</th><th>Status</th></tr>
+        </thead>
+        <tbody id="exerciseTableBody">
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#ff8745">MF</span><span>Mobility and Flexibility<small class="ex-meta">Flexibility and Mobility</small></span></span></td><td>4</td><td>12 repetitions</td><td>60 Seconds</td><td>40 kg</td><td>220 cal</td><td><span class="st done">Completed</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#c6d44d">HI</span><span>High-Intensity<small class="ex-meta">Cardio and Strength Training</small></span></span></td><td>3</td><td>10 repetitions</td><td>90 Seconds</td><td>60 kg</td><td>120 cal</td><td><span class="st prog">Inprogress</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#49d0cf">FC</span><span>Functional Core<small class="ex-meta">Core Training</small></span></span></td><td>3</td><td>8 repetitions</td><td>60 Seconds</td><td>40 kg</td><td>90 cal</td><td><span class="st skip">Skipped</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#f3c15d">RY</span><span>Restorative Yoga<small class="ex-meta">Mind and Body</small></span></span></td><td>4</td><td>8 repetitions</td><td>30 Seconds</td><td>Bodyweight</td><td>300 cal</td><td><span class="st wait">Not Started</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#70d34b">BW</span><span>Bodyweight Warrior<small class="ex-meta">Bodyweight Training</small></span></span></td><td>1</td><td>60 repetitions</td><td>60 Seconds</td><td>-</td><td>140 cal</td><td><span class="st done">Completed</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#9c62ff">MC</span><span>Mountain Climbers<small class="ex-meta">Bodyweight Training</small></span></span></td><td>3</td><td>30 minutes</td><td>N/A</td><td>-</td><td>110 cal</td><td><span class="st done">Completed</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#7ea8ff">RN</span><span>Running<small class="ex-meta">Bodyweight Training</small></span></span></td><td>3</td><td>15 repetitions</td><td>60 Seconds</td><td>20 kg</td><td>350 cal</td><td><span class="st prog">Inprogress</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#ff7f4f">RY</span><span>Restorative Yoga<small class="ex-meta">Mind and Body</small></span></span></td><td>3</td><td>10 repetitions</td><td>N/A</td><td>25 kg</td><td>200 cal</td><td><span class="st skip">Skipped</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#f05db8">SQ</span><span>Squats<small class="ex-meta">Bodyweight Training</small></span></span></td><td>3</td><td>45 minutes</td><td>45 Seconds</td><td>-</td><td>150 cal</td><td><span class="st wait">Not Started</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#4e9bff">DL</span><span>Deadlifts<small class="ex-meta">Bodyweight Training</small></span></span></td><td>4</td><td>20 repetitions</td><td>N/A</td><td>-</td><td>200 cal</td><td><span class="st prog">Inprogress</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#77da53">PU</span><span>Pull-Ups<small class="ex-meta">Bodyweight Training</small></span></span></td><td>1</td><td>60 repetitions</td><td>60 repetitions</td><td>15 kg</td><td>120 cal</td><td><span class="st prog">Inprogress</span></td></tr>
+          <tr><td><span class="ex-name"><span class="ex-icon" style="background:#84a8f8">FC</span><span>Functional Core<small class="ex-meta">Core Training</small></span></span></td><td>1</td><td>18 repetitions</td><td>18 repetitions</td><td>10 kg</td><td>150 cal</td><td><span class="st wait">Not Started</span></td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article id="exerciseLock" class="card empty-state" style="display:none;">
+      <div>
+        <h4>Set Your Goal First</h4>
+        <p>Complete onboarding inputs to unlock personalized exercises.</p>
+        <button class="goal-lock-btn" type="button" onclick="openGoalSetupModal()">Enter Goal Details</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="schedule" class="page">
+    <h2 class="section-title">Schedule</h2>
+    <article id="schedulePanel" class="card schedule-shell">
+      <div class="schedule-head">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <h3 id="scheduleMonth" style="margin:0">November 2025</h3>
+          <span id="scheduleRange" class="schedule-pill">5 Mon - 11 Sun</span>
+        </div>
+        <div class="schedule-tools">
+          <button id="scheduleDayBtn" class="schedule-pill" type="button">Day</button>
+          <button id="scheduleWeekBtn" class="schedule-pill active" type="button">Week</button>
+          <button id="scheduleMonthBtn" class="schedule-pill" type="button">Month</button>
+        </div>
+      </div>
+      <div class="week-board">
+        <div id="scheduleTop" class="week-top"></div>
+        <div id="scheduleGrid" class="week-grid"></div>
+      </div>
+    </article>
+    <article id="scheduleLock" class="card empty-state" style="display:none;">
+      <div>
+        <h4>Schedule Locked</h4>
+        <p>Add activity inputs to generate your weekly schedule.</p>
+        <button class="goal-lock-btn" type="button" onclick="openGoalSetupModal()">Enter Goal Details</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="diet" class="page">
+    <h2 class="section-title">Diet</h2>
+    <div id="dietPanel" class="diet-grid">
+      <article class="card diet-card">
+        <span class="meal-icon">🥣</span>
+        <h5>Breakfast</h5>
+        <p id="dietBreakfast">Oats with fruits and nuts.</p>
+      </article>
+      <article class="card diet-card">
+        <span class="meal-icon">🍌</span>
+        <h5>Mid-Morning Snack</h5>
+        <p id="dietMidSnack">Greek yogurt with honey.</p>
+      </article>
+      <article class="card diet-card">
+        <span class="meal-icon">🍛</span>
+        <h5>Lunch</h5>
+        <p id="dietLunch">Brown rice with dal and vegetables.</p>
+      </article>
+      <article class="card diet-card">
+        <span class="meal-icon">🥜</span>
+        <h5>Evening Snack</h5>
+        <p id="dietEveningSnack">Roasted chana and nuts.</p>
+      </article>
+      <article class="card diet-card">
+        <span class="meal-icon">🍲</span>
+        <h5>Dinner</h5>
+        <p id="dietDinner">Tofu with stir-fried vegetables.</p>
+      </article>
+      <article class="card diet-insight">
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Diet Restrictions</h5>
+            <p id="dietRestrictions">None</p>
+          </div>
+          <div class="col-md-6">
+            <h5>Medical Warnings</h5>
+            <p id="medicalWarnings">None</p>
+          </div>
+        </div>
+        <h6 class="mt-2">Daily Nutrition Tips</h6>
+        <p id="dietTips" class="mb-0">Stay hydrated and prefer whole foods.</p>
+      </article>
+    </div>
+    <article id="dietLock" class="card empty-state" style="display:none;">
+      <div>
+        <h4>Diet Suggestions Locked</h4>
+        <p>Set your target goal to view personalized meal suggestions.</p>
+        <button class="goal-lock-btn" type="button" onclick="openGoalSetupModal()">Enter Goal Details</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="profile" class="page">
+    <h2 class="section-title">Profile</h2>
+    <div class="profile-shell">
+      <div class="profile-grid">
+        <article class="card profile-main">
+          <h3 class="profile-title">Logged-in User Details</h3>
+          <div class="profile-meta-grid">
+            <div class="profile-chip"><span class="muted">Name</span><strong id="profileName">-</strong></div>
+            <div class="profile-chip"><span class="muted">Participant ID</span><strong id="profileId">-</strong></div>
+            <div class="profile-chip"><span class="muted">Age</span><strong id="profileAge">-</strong></div>
+            <div class="profile-chip"><span class="muted">Gender</span><strong id="profileGender">-</strong></div>
+            <div class="profile-chip"><span class="muted">DOB</span><strong id="profileDob">-</strong></div>
+            <div class="profile-chip"><span class="muted">Health Condition</span><strong id="profileCondition">-</strong></div>
+            <div class="profile-chip"><span class="muted">Height</span><strong id="profileHeight">-</strong></div>
+            <div class="profile-chip"><span class="muted">Weight</span><strong id="profileWeight">-</strong></div>
+            <div class="profile-chip"><span class="muted">BMI</span><strong id="profileBmi">-</strong></div>
+            <div class="profile-chip"><span class="muted">Daily Steps</span><strong id="profileSteps">-</strong></div>
+          </div>
+        </article>
+        <article class="card profile-side">
+          <h4 style="margin:0">Current Goal</h4>
+          <div class="profile-goal">
+            <p id="profileGoal" class="mb-0">Improve consistency, sleep quality and step count.</p>
+          </div>
+          <div class="profile-side-list">
+            <div class="profile-mini">
+              <span class="muted">Current Focus</span>
+              <strong id="profileFocus">Build consistency</strong>
+            </div>
+            <div class="profile-mini">
+              <span class="muted">Health Condition</span>
+              <strong id="profileConditionText">None</strong>
+            </div>
+            <div class="profile-mini">
+              <span class="muted">Health Score</span>
+              <strong><span id="profileHealthScore">0</span>/100</strong>
+              <div class="profile-health-track"><div id="profileHealthFill" class="profile-health-fill"></div></div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="col-md-3">
-      <div class="card-glass dashboard-card text-center">
-        <div class="card-icon">👟</div>
-        <h6>Steps</h6>
-        <h2 id="steps" class="counter">--</h2>
+  <section id="stress" class="page">
+    <h2 class="section-title">Stress</h2>
+    <div class="stress-grid">
+      <article class="card stress-left">
+        <div class="head">
+          <h4 style="margin:0">Stress Check</h4>
+          <span class="muted">2 min</span>
+        </div>
+        <div class="stress-kpi" id="stressScore">-- / 10</div>
+        <p id="stressLabel" class="muted">Take the check-in below to calculate current stress.</p>
+        <div class="stress-meter"><div id="stressMeterFill" class="stress-meter-fill"></div></div>
+        <div class="stress-tip">
+          <strong>Daily Tip</strong>
+          <p id="stressTip" class="mb-0 mt-1">Try 4-7-8 breathing for 2 minutes and re-check after 1 hour.</p>
+        </div>
+        <div class="graph-wrap"><canvas id="stressPageGraph" class="graph-canvas stress-graph-canvas" aria-label="Stress page graph"></canvas></div>
+      </article>
+      <article class="card">
+        <h5 class="mb-1">How are you feeling right now?</h5>
+        <p class="muted">One question at a time.</p>
+        <div class="stress-quiz-wrap">
+          <div id="stressQuizIntro" class="stress-quiz-intro">
+            <div class="fw-bold" style="font-size:1.05rem;">Take this simple test and measure stress in your life</div>
+            <button id="stressStartBtn" type="button" class="stress-start-btn">GET YOUR STRESS SCORE</button>
+            <div class="stress-gauge-box">
+              <div id="stressGauge" class="stress-gauge">
+                <div class="stress-gauge-arc"></div>
+                <div id="stressGaugeTicks" class="stress-gauge-ticks"></div>
+                <div id="stressGaugeNeedle" class="stress-gauge-needle"></div>
+                <div class="stress-gauge-dot"></div>
+                <div class="stress-gauge-center">
+                  <div id="stressGaugeValue">5 / 10</div>
+                  <small id="stressGaugeLabel">Moderate</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="stressQuizPanel" style="display:none;">
+            <div class="head mb-1">
+              <span id="stressStep" class="muted">Question 1 of 6</span>
+            </div>
+            <div class="stress-q">
+              <div id="stressQTitle" class="q-title"></div>
+              <div id="stressOptions" class="stress-options"></div>
+            </div>
+            <div class="stress-nav">
+              <button id="stressPrevBtn" type="button" class="btn btn-outline-light btn-sm">Previous</button>
+              <button id="stressNextBtn" type="button" class="btn btn-light btn-sm">Next</button>
+            </div>
+            <div class="stress-footer">
+              <small id="stressLastHint" class="muted"></small>
+              <button id="stressCalcBtn" type="button" class="btn btn-warning btn-sm" onclick="calculateStress()">Check Stress Level</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="modal fade onboarding-modal" id="goalSetupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-content position-relative">
+      <div class="onboarding-bg">
+        <span class="onboarding-blob b1"></span>
+        <span class="onboarding-blob b2"></span>
+      </div>
+      <div class="onboarding-body">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <h3 class="onboarding-title">Set Your Fitness Goal</h3>
+            <p class="onboarding-sub">This is a one-time setup to unlock Exercise, Schedule and Diet tabs.</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="goalSetupForm" novalidate>
+          <div class="onboarding-grid" style="grid-template-columns:1fr;">
+            <div class="onboarding-field">
+              <label for="goalOnlyInput">Goal</label>
+              <select id="goalOnlyInput" required>
+                <option value="">Select goal</option>
+                <option value="fat_loss">Fat Loss</option>
+                <option value="muscle_gain">Muscle Gain</option>
+                <option value="maintain_fitness">Maintain Fitness</option>
+                <option value="improve_endurance">Improve Endurance</option>
+                <option value="stress_reduction">Stress Reduction</option>
+              </select>
+              <div class="field-error" id="goalOnlyError"></div>
+            </div>
+            <div class="onboarding-field">
+              <label for="goalIntensityInput">Preferred Intensity</label>
+              <select id="goalIntensityInput" required>
+                <option value="">Select intensity</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <div class="field-error" id="goalIntensityError"></div>
+            </div>
+            <div class="onboarding-field">
+              <label for="goalMedicalInput">Medical History</label>
+              <select id="goalMedicalInput" required>
+                <option value="">Select medical history</option>
+                <option value="none">None</option>
+                <option value="diabetes">Diabetes</option>
+                <option value="hypertension">Hypertension</option>
+                <option value="thyroid">Thyroid</option>
+                <option value="asthma">Asthma</option>
+                <option value="pcos">PCOS</option>
+                <option value="joint_pain">Joint Pain</option>
+                <option value="heart_condition">Heart Condition</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="field-error" id="goalMedicalError"></div>
+            </div>
+            <div class="onboarding-field">
+              <label for="goalDietTypeInput">Diet Preference</label>
+              <select id="goalDietTypeInput" required>
+                <option value="">Select diet type</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Non-Vegetarian">Non-Vegetarian</option>
+              </select>
+              <div class="field-error" id="goalDietTypeError"></div>
+            </div>
+          </div>
+          <div class="onboarding-actions">
+            <span class="onboarding-info">You can update this later.</span>
+            <button class="onboarding-save" type="submit">Save Goal</button>
+          </div>
+        </form>
       </div>
     </div>
-
-    <div class="col-md-3">
-      <div class="card-glass dashboard-card text-center">
-        <div class="card-icon">🔥</div>
-        <h6>Calories</h6>
-        <h2 id="calories" class="counter">--</h2>
-      </div>
-    </div>
-  </div>
-
-  <div id="graphs" class="mt-5 d-none">
-    <h4>Your Progress</h4>
-    <img src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955" class="img-fluid rounded">
   </div>
 </div>
 
-<!-- EXERCISE -->
-<div id="exercise" class="page container mt-5">
-  <h2>Exercise Plans</h2>
-
-  <div class="row g-4 mt-4">
-    <div class="col-md-4">
-      <div class="card-glass">
-        <img src="https://images.unsplash.com/photo-1605296867424-35fc25c9212a?auto=format&fit=crop&w=600&q=60" class="img-fluid rounded mb-2">
-        <h5>Upper Body</h5>
-        Push-ups, Shoulder Press
+<div class="modal fade onboarding-modal" id="onboardingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content position-relative">
+      <div class="onboarding-bg">
+        <span class="onboarding-blob b1"></span>
+        <span class="onboarding-blob b2"></span>
+        <span class="onboarding-blob b3"></span>
       </div>
-    </div>
+      <div class="onboarding-body">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <h3 class="onboarding-title">Build Your Personal Dashboard</h3>
+            <p class="onboarding-sub">Enter today's activity and health values. Stress is recorded from the Stress tab quiz (once per day).</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
 
-    <div class="col-md-4">
-      <div class="card-glass">
-        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e" class="img-fluid rounded mb-2">
-        <h5>Lower Body</h5>
-        Squats, Lunges
-      </div>
-    </div>
+        <form id="onboardingForm" novalidate>
+          <div class="onboarding-grid">
+            <div class="onboarding-field">
+              <label for="obActivityType">Activity Type</label>
+              <select id="obActivityType" name="activity_type" required>
+                <option value="">Select today's activity</option>
+              </select>
+              <div class="field-error" data-error-for="activity_type"></div>
+            </div>
 
-    <div class="col-md-4">
-      <div class="card-glass">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48" class="img-fluid rounded mb-2">
-        <h5>Cardio</h5>
-        Running, Cycling
+            <div class="onboarding-field">
+              <label for="obIntensity">Intensity</label>
+              <select id="obIntensity" name="intensity" required>
+                <option value="">Select intensity</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <div class="field-error" data-error-for="intensity"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obDuration">Duration (minutes)</label>
+              <input id="obDuration" name="duration_min" type="number" min="5" max="240" step="1" required />
+              <div class="field-error" data-error-for="duration_min"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obSteps">Daily Steps</label>
+              <input id="obSteps" name="daily_steps" type="number" min="0" max="150000" step="1" required />
+              <div class="field-error" data-error-for="daily_steps"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obHeart">Avg Heart Rate (bpm)</label>
+              <input id="obHeart" name="avg_heart_rate" type="number" min="30" max="220" step="1" required />
+              <div class="field-error" data-error-for="avg_heart_rate"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obCalories">Calories Burned</label>
+              <input id="obCalories" name="calories_burned" type="number" min="0" max="5000" step="0.1" required />
+              <div class="field-error" data-error-for="calories_burned"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obSleep">Sleep Hours</label>
+              <input id="obSleep" name="sleep_hours" type="number" min="0" max="16" step="0.1" required />
+              <div class="field-error" data-error-for="sleep_hours"></div>
+            </div>
+
+            <div class="onboarding-field">
+              <label for="obHydration">Hydration (liters)</label>
+              <input id="obHydration" name="hydration_level" type="number" min="0" max="8" step="0.1" required />
+              <div class="field-error" data-error-for="hydration_level"></div>
+            </div>
+          </div>
+
+          <div id="onboardingGlobalError" class="onboarding-global-error mt-1"></div>
+          <div class="onboarding-actions">
+            <span class="onboarding-info">All fields are required. We validate each input before saving.</span>
+            <button id="onboardingSaveBtn" class="onboarding-save" type="submit">Save & Unlock Dashboard</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
 </div>
 
-<!-- DIET -->
-<div id="diet" class="page container mt-5">
-  <h2>24-Hour Diet Plan</h2>
-
-  <div class="row g-4 mt-4">
-    <div class="col-md-4"><div class="card-glass">🥣 Breakfast<br>Oats, Fruits</div></div>
-    <div class="col-md-4"><div class="card-glass">🍛 Lunch<br>Rice, Dal, Veggies</div></div>
-    <div class="col-md-4"><div class="card-glass">🥗 Dinner<br>Soup, Salad</div></div>
-  </div>
-</div>
-
-<!-- SCHEDULE -->
-<div id="schedule" class="page container mt-5">
-  <h2>Weekly Schedule</h2>
-
-  <div class="row g-4 mt-4">
-
-    <div class="col-md-4">
-      <div class="card-glass">
-        <h5>Monday</h5>
-        Upper Body Workout<br>
-        30 min Cardio
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card-glass">
-        <h5>Wednesday</h5>
-        Lower Body Training<br>
-        Stretching
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card-glass">
-        <h5>Friday</h5>
-        Full Body Workout<br>
-        Yoga Session
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- PROFILE -->
-<div id="profile" class="page container mt-5 text-center">
-  <img src="https://via.placeholder.com/120" class="rounded-circle mb-3">
-  <h4 id="profileName">User Name</h4>
-  <p id="profileInfo">Age • Height • Weight</p>
-  <p id="profileGoal">Fitness Goal</p>
-</div>
-
-<!-- STRESS RESULT -->
-<div id="stress" class="page container mt-5 text-center">
-  <h2>Your Stress Level</h2>
-  <div class="card-glass mt-4">
-    <h1 id="stressScore" style="color:#ff7675">-- / 10</h1>
-    <p id="stressLabel"></p>
-  </div>
-</div>
-
-<!-- STRESS MODAL -->
-<div class="modal fade" id="stressModal">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content card-glass p-4 text-light">
-      <h4>Stress Quiz</h4>
-
-      <div id="quiz"></div>
-
-      <button class="gradient-btn mt-3" onclick="calculateStress()">
-        View Result
-      </button>
-    </div>
-  </div>
-</div>
+<div id="pageTransition" class="page-transition"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<!-- <script src="js/dashboard.js"></script> -->
-<script>
-  const isNewUser = localStorage.getItem("isNewUser") === "true";
-
-function showPage(page){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(page).classList.add('active');
-}
-
-function navigate(e, page){
-  e.preventDefault();
-
-  // show correct section
-  showPage(page);
-
-  // update active nav link
-  document.querySelectorAll(".nav-link").forEach(link=>{
-    link.classList.remove("active");
-  });
-
-  e.target.classList.add("active");
-}
-
-
-function animateValue(id, start, end, duration, suffix=""){
-  let range = end - start;
-  let current = start;
-  let increment = end > start ? 1 : -1;
-  let stepTime = Math.abs(Math.floor(duration / range));
-  let obj = document.getElementById(id);
-
-  let timer = setInterval(function() {
-    current += increment;
-    obj.innerText = current + suffix;
-    if (current == end) {
-      clearInterval(timer);
-    }
-  }, stepTime);
-}
-
-if(!isNewUser){
-  document.getElementById("graphs").classList.remove("d-none");
-
-  animateValue("bmi", 15, 22, 1000, ".4");
-  animateValue("sleep", 0, 7, 1000, "h");
-  animateValue("steps", 0, 8, 1000, "k");
-  animateValue("calories", 0, 2100, 1000);
-}
-
-
-// STRESS QUIZ
-const questions = [
-  "How often do you feel tired?",
-  "How is your sleep quality?",
-  "Do you feel anxious often?",
-  "Can you focus easily?",
-  "How is your mood?",
-  "How often do you relax?"
-];
-
-const quiz = document.getElementById("quiz");
-
-questions.forEach((q,i)=>{
-  quiz.innerHTML += `
-    <p>${q}</p>
-    <select class="form-control mb-3 stress-q">
-      <option value="1">Very Poor</option>
-      <option value="2">Poor</option>
-      <option value="3">Good</option>
-      <option value="4">Excellent</option>
-    </select>
-  `;
-});
-
-function calculateStress(){
-  let score = 0;
-  document.querySelectorAll(".stress-q").forEach(q=>{
-    score += parseInt(q.value);
-  });
-
-  const final = Math.round((score / (questions.length * 4)) * 10);
-
-  document.getElementById("stressScore").innerText = final + " / 10";
-  document.getElementById("stressLabel").innerText =
-    final <= 3 ? "Low Stress" :
-    final <= 6 ? "Moderate Stress" : "High Stress";
-
-  bootstrap.Modal.getInstance(document.getElementById("stressModal")).hide();
-  showPage("stress");
-}
-  
-</script> 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard/dashboard-core.js' %}"></script>
+<script src="{% static 'js/dashboard/schedule.js' %}"></script>
+<script src="{% static 'js/dashboard/stress.js' %}"></script>
+<script src="{% static 'js/dashboard/shared-utils.js' %}"></script>
+<script src="{% static 'js/dashboard/exercise.js' %}"></script>
+<script src="{% static 'js/dashboard/diet.js' %}"></script>
+<script src="{% static 'js/dashboard/dashboard-app.js' %}"></script>
 </body>
 </html>
+
+

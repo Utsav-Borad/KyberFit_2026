@@ -1,0 +1,212 @@
+﻿.stress-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+.stress-kpi {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin: 2px 0 0;
+}
+.stress-meter {
+  margin-top: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.14);
+  overflow: hidden;
+}
+.stress-meter-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #11c8a5, #f0c157, #f48d4f);
+  transition: width .6s ease;
+}
+.stress-tip {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.stress-left .graph-wrap {
+  margin-top: 8px !important;
+}
+.stress-graph-canvas {
+  height: 170px !important;
+}
+.stress-quiz-wrap {
+  margin-top: 6px;
+}
+.stress-quiz-intro {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.03);
+  padding: 14px;
+  text-align: center;
+}
+.stress-start-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: #0f8f8a;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .4px;
+  padding: 11px 16px;
+  margin-top: 10px;
+}
+.stress-start-btn:hover { background: #14a39d; }
+.stress-gauge-box {
+  margin-top: 14px;
+  padding-top: 8px;
+}
+.stress-gauge {
+  --needle-deg: 0deg;
+  --g-size: 220;
+  --g-top: 12;
+  position: relative;
+  width: min(320px, 100%);
+  height: 170px;
+  margin: 0 auto;
+}
+.stress-gauge-arc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  margin: 0 auto;
+  width: calc(var(--g-size) * 1px);
+  height: calc(var(--g-size) * 1px);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    #35a7df 0deg 60deg,
+    #2ec0c0 60deg 95deg,
+    #f4b33c 95deg 130deg,
+    #f48d4f 130deg 160deg,
+    #ef4e4e 160deg 180deg,
+    transparent 180deg 360deg
+  );
+  clip-path: inset(0 0 50% 0);
+}
+.stress-gauge-arc::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background: #324252;
+  clip-path: inset(0 0 50% 0);
+  border: 2px solid rgba(255,255,255,.18);
+}
+.stress-gauge-needle {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  width: 92px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2d637d;
+  transform-origin: 0 50%;
+  transform: rotate(var(--needle-deg));
+  transition: transform .35s ease;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.08);
+}
+.stress-gauge-dot {
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: 28px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2d637d;
+  border: 2px solid rgba(255,255,255,.2);
+}
+.stress-gauge-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-weight: 800;
+}
+.stress-gauge-center small {
+  display: block;
+  font-size: .86rem;
+  color: #d7e2f0;
+}
+.stress-gauge-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stress-gauge-ticks span {
+  position: absolute;
+  font-size: .76rem;
+  color: #c6d2e2;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+.stress-q {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 12px;
+  background: rgba(31,34,40,.65);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.stress-q .q-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.stress-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.stress-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  padding: 7px 8px;
+  cursor: pointer;
+  background: rgba(255,255,255,.03);
+  transition: all .2s ease;
+  color: #e9f0fb;
+}
+.stress-opt:hover {
+  border-color: rgba(244,141,79,.5);
+  transform: translateY(-1px);
+}
+.stress-opt input { display: none; }
+.stress-opt span { font-size: .93rem; }
+.stress-opt input:checked + span {
+  color: #fff;
+  font-weight: 700;
+}
+.stress-opt:has(input:checked) {
+  border-color: rgba(244,141,79,.75);
+  background: rgba(244,141,79,.14);
+}
+.stress-nav {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stress-nav .btn {
+  min-width: 96px;
+  border-radius: 999px;
+}
+.stress-footer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.stress-footer .btn {
+  border-radius: 999px;
+}

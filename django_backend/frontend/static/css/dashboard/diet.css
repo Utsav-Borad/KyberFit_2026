@@ -1,0 +1,137 @@
+﻿.diet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.diet-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255,255,255,.08), transparent 28%),
+    linear-gradient(155deg, rgba(45,50,59,.98), rgba(39,44,53,.98));
+}
+.diet-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(125deg, rgba(255,255,255,.04) 0 2px, transparent 2px 16px),
+    linear-gradient(90deg, rgba(24,199,160,.08), rgba(244,141,79,.08));
+  opacity: .45;
+  pointer-events: none;
+}
+.diet-card h5,
+.diet-card p,
+.diet-card .meal-icon {
+  position: relative;
+  z-index: 1;
+}
+.meal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.14);
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+.diet-insight {
+  grid-column: 1 / -1;
+  background:
+    linear-gradient(145deg, rgba(45,50,59,.98), rgba(39,44,53,.98)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px);
+}
+.diet-insight .row {
+  --bs-gutter-x: 12px;
+}
+.empty-state {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.empty-state h4 {
+  margin-bottom: 6px;
+}
+.empty-state p {
+  margin: 0;
+  color: #d7deea;
+}
+.section-title, h2, h3, h4, h5, p, th, td { color: var(--text); }
+th, .muted { color: var(--muted); }
+#sleepMain, #weeklySteps, #dashBmi, #sleepQuality, #sleepDelta, #stressHeadline, #stressScore {
+  color: #ffffff !important;
+}
+#sleepDelta { color: #62efbf !important; }
+.water-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(86,146,255,0.18), transparent 36%),
+    linear-gradient(165deg, rgba(57,62,72,0.98), rgba(44,49,58,0.98));
+  border-color: rgba(124,182,255,0.28);
+}
+.water-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.water-sub {
+  color: #dbe7fb;
+  margin-top: 8px;
+}
+.water-track {
+  margin-top: 12px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+.water-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4db8ff, #7fd8ff 60%, #c2f1ff);
+  box-shadow: 0 0 12px rgba(127,216,255,0.35);
+  transition: width .8s cubic-bezier(.16,.84,.28,1);
+}
+.water-card.low {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(244,141,79,0.18), transparent 36%),
+    linear-gradient(165deg, rgba(57,62,72,0.98), rgba(44,49,58,0.98));
+  border-color: rgba(244,141,79,0.35);
+}
+.water-card.low .water-fill {
+  background: linear-gradient(90deg, #f48d4f, #f7b27e 60%, #ffd8bf);
+  box-shadow: 0 0 12px rgba(244,141,79,0.35);
+}
+.water-card.normal {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(86,146,255,0.18), transparent 36%),
+    linear-gradient(165deg, rgba(57,62,72,0.98), rgba(44,49,58,0.98));
+  border-color: rgba(124,182,255,0.28);
+}
+.water-card.normal .water-fill {
+  background: linear-gradient(90deg, #4db8ff, #7fd8ff 60%, #c2f1ff);
+  box-shadow: 0 0 12px rgba(127,216,255,0.35);
+}
+.water-card.high {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(103,214,133,0.2), transparent 36%),
+    linear-gradient(165deg, rgba(57,62,72,0.98), rgba(44,49,58,0.98));
+  border-color: rgba(103,214,133,0.34);
+}
+.water-card.high .water-fill {
+  background: linear-gradient(90deg, #4ecb79, #7cde99 60%, #c9f5d6);
+  box-shadow: 0 0 12px rgba(103,214,133,0.35);
+}
+.water-stats {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: #e4efff;
+  font-size: 0.9rem;
+}
