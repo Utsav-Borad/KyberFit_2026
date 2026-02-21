@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import date
 
 from django.http import JsonResponse
@@ -7,6 +8,26 @@ from django.views.decorators.csrf import csrf_exempt
 from backend.analytics.bmi import BMIAnalyzer
 from .models import Activity, HealthRecord, MedicalHistory, User
 from .views_shared import derive_input_flags
+
+
+def _validate_signup_credentials(username, password):
+    u = str(username or "").strip()
+    p = str(password or "")
+
+    if len(u) < 3 or len(u) > 20:
+        return "Username must be 3-20 characters."
+
+    if len(p) < 8 or len(p) > 20:
+        return "Password must be 8-20 characters long."
+    if len(re.findall(r"[A-Z]", p)) < 1:
+        return "Password must include at least 1 uppercase letter."
+    if len(re.findall(r"[a-z]", p)) < 3:
+        return "Password must include at least 3 lowercase letters."
+    if len(re.findall(r"[0-9]", p)) < 2:
+        return "Password must include at least 2 digits."
+    if len(re.findall(r"[^A-Za-z0-9]", p)) < 1:
+        return "Password must include at least 1 special character."
+    return None
 
 
 @csrf_exempt
@@ -29,6 +50,10 @@ def signup_api(request):
 
     if not all([username, password, age, gender, dob, height, weight]):
         return JsonResponse({"status": "failed", "message": "Missing required fields"}, status=400)
+
+    cred_error = _validate_signup_credentials(username, password)
+    if cred_error:
+        return JsonResponse({"status": "failed", "message": cred_error}, status=400)
 
     if User.objects.filter(username=username).exists():
         return JsonResponse({"status": "failed", "message": "Username already exists"}, status=409)
@@ -164,4 +189,3 @@ def profile_api(request):
             "health_condition": medical.health_condition if medical else "none",
         }
     )
-

@@ -14,8 +14,8 @@ def normalize_goal(value):
         "fat_loss": "fat_loss",
         "weight_gain": "weight_gain",
         "maintain_fitness": "maintain_fitness",
-        "improve_endurance": "maintain_fitness",
-        "stress_reduction": "maintain_fitness",
+        "improve_endurance": "improve_endurance",
+        "stress_reduction": "stress_reduction",
     }
     return mapping.get(val, "maintain_fitness")
 
@@ -73,6 +73,14 @@ def diet_plan_text(diet_type):
             "Dal khichdi with cucumber raita.",
         ],
     }
+
+
+def _goal_calorie_adjust(goal):
+    if goal == "fat_loss":
+        return -250
+    if goal in {"muscle_gain", "weight_gain"}:
+        return 250
+    return 0
 
 
 def diet_restrictions(condition):
@@ -226,6 +234,64 @@ WORKOUT_LIBRARY = {
             ("Sunday", "Rest", "Recovery", 20),
         ],
     },
+    "improve_endurance": {
+        "low": [
+            ("Monday", "Zone-2 Walk", "Brisk walk with controlled breathing", 40),
+            ("Tuesday", "Mobility and Core", "Joint mobility and planks", 30),
+            ("Wednesday", "Cycling Easy", "Steady easy pace", 40),
+            ("Thursday", "Recovery Yoga", "Flexibility and breathing", 30),
+            ("Friday", "Intervals Intro", "Short run-walk intervals", 35),
+            ("Saturday", "Long Walk", "Low-intensity long duration", 50),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+        "medium": [
+            ("Monday", "Tempo Run", "Controlled pace run", 45),
+            ("Tuesday", "Strength Support", "Lower-body and core stability", 40),
+            ("Wednesday", "Cycling Intervals", "2 min hard / 2 min easy", 45),
+            ("Thursday", "Recovery Mobility", "Stretch and light walk", 30),
+            ("Friday", "Long Run", "Steady endurance run", 55),
+            ("Saturday", "Functional Circuit", "Endurance-focused circuit", 45),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+        "high": [
+            ("Monday", "VO2 Intervals", "Short high-intensity intervals", 50),
+            ("Tuesday", "Strength Endurance", "Compound lifts and carries", 50),
+            ("Wednesday", "Threshold Run", "Sustained hard effort", 55),
+            ("Thursday", "Recovery", "Mobility and breathwork", 30),
+            ("Friday", "Long Endurance Session", "Run or cycle endurance", 60),
+            ("Saturday", "Mixed Cardio Circuit", "Row-bike-run circuit", 55),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+    },
+    "stress_reduction": {
+        "low": [
+            ("Monday", "Breathwork Walk", "Mindful walking and deep breathing", 30),
+            ("Tuesday", "Restorative Yoga", "Gentle mobility flow", 30),
+            ("Wednesday", "Light Strength", "Band resistance full body", 30),
+            ("Thursday", "Meditative Walk", "Low-intensity outdoor walk", 35),
+            ("Friday", "Stretch and Core", "Mobility and core activation", 30),
+            ("Saturday", "Recovery Flow", "Yoga and relaxation", 35),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+        "medium": [
+            ("Monday", "Cardio and Breath", "Steady cardio with breath pacing", 40),
+            ("Tuesday", "Functional Strength", "Light-moderate functional circuit", 40),
+            ("Wednesday", "Yoga Flow", "Balance and posture flow", 35),
+            ("Thursday", "Recovery Walk", "Low-stress cardio", 35),
+            ("Friday", "Core and Mobility", "Core stability and hip mobility", 35),
+            ("Saturday", "Mind-Body Session", "Pilates and stretch", 40),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+        "high": [
+            ("Monday", "Rhythmic Cardio", "Moderate intervals without max effort", 45),
+            ("Tuesday", "Strength Control", "Controlled tempo resistance", 45),
+            ("Wednesday", "Mobility and Recovery", "Deep stretch and breathwork", 35),
+            ("Thursday", "Functional Circuit", "Balanced full body training", 45),
+            ("Friday", "Recovery Cardio", "Steady-state cardio", 40),
+            ("Saturday", "Yoga and Core", "Power yoga and core", 45),
+            ("Sunday", "Rest", "Recovery", 20),
+        ],
+    },
 }
 
 
@@ -240,6 +306,19 @@ def medical_warnings(condition):
         "heart_condition": "Recommended: low-impact cardio under guidance. Avoid HIIT/heavy strain.",
     }
     return warnings.get(condition, "None")
+
+
+def _safe_title_and_detail(condition, title, detail):
+    t = str(title or "")
+    d = str(detail or "")
+    t_l = t.lower()
+    if condition in {"heart_condition", "hypertension"} and any(k in t_l for k in ["hiit", "heavy", "vo2", "threshold"]):
+        return ("Low-Impact Cardio", "Brisk walk, cycle, and controlled breathing")
+    if condition == "joint_pain" and any(k in t_l for k in ["squat", "lunge", "jump", "sprint"]):
+        return ("Joint-Friendly Strength", "Cycling, glute bridge, and chair squats")
+    if condition == "asthma" and any(k in t_l for k in ["run", "sprint", "hiit"]):
+        return ("Breathing Cardio", "Warm-up focused walk/cycle intervals")
+    return (t, d)
 
 
 def infer_preference_for_user(user, latest_health, latest_activity):
@@ -319,15 +398,13 @@ def plan_api(request):
     latest_activity = Activity.objects.filter(user=user).order_by("-record_date").first()
     pref_db = UserPreference.objects.filter(user=user).first()
     pref = pref_db or infer_preference_for_user(user, latest_health, latest_activity)
-    condition = (
-        MedicalHistory.objects.filter(user=user).first().health_condition
-        if MedicalHistory.objects.filter(user=user).exists()
-        else "none"
-    )
+    medical_obj = MedicalHistory.objects.filter(user=user).first()
+    condition = medical_obj.health_condition if medical_obj else "none"
     goal = normalize_goal(pref.goal)
     intensity = normalize_intensity(pref.intensity)
     workout_rows = WORKOUT_LIBRARY.get(goal, WORKOUT_LIBRARY["maintain_fitness"]).get(intensity, WORKOUT_LIBRARY["maintain_fitness"]["medium"])
     user_weight = float(latest_health.weight_kg) if latest_health else 70.0
+    calorie_adjust = _goal_calorie_adjust(goal)
 
     exercises = []
     schedule_events = []
@@ -341,15 +418,19 @@ def plan_api(request):
         "Saturday": 6,
     }
     for idx, (day_name, title, detail, duration) in enumerate(workout_rows):
+        safe_title, safe_detail = _safe_title_and_detail(condition, title, detail)
+        duration_adj = duration
+        if condition in {"heart_condition", "hypertension", "joint_pain"}:
+            duration_adj = max(25, min(duration, 45))
         exercises.append(
             {
-                "name": title,
-                "subtitle": detail,
-                "sets": 3 if duration >= 45 else 2,
-                "reps": "12 repetitions" if "Cardio" not in title else "30 minutes",
+                "name": safe_title,
+                "subtitle": safe_detail,
+                "sets": 3 if duration_adj >= 45 else 2,
+                "reps": "12 repetitions" if "Cardio" not in safe_title else "30 minutes",
                 "rest": "60 Seconds",
                 "weight": f"{round(float(user_weight), 1)} kg",
-                "calories": int(max(80, min(420, duration * 5.2))),
+                "calories": int(max(80, min(520, (duration_adj * 5.2) + calorie_adjust))),
                 "status": "Not Started",
             }
         )
@@ -358,11 +439,11 @@ def plan_api(request):
         minute = 30 if idx % 2 == 0 else 0
         schedule_events.append(
             {
-                "title": title,
+                "title": safe_title,
                 "day": day_index,
                 "hour": hour,
                 "minute": minute,
-                "duration": duration,
+                "duration": duration_adj,
                 "category": "Workout",
                 "tone": "highlight" if idx == 0 else ("orange" if idx == 4 else ""),
             }
@@ -372,6 +453,12 @@ def plan_api(request):
     restrictions = diet_restrictions(condition)
     warnings = medical_warnings(condition)
     special_pool = diet.get("specials", [])
+    if condition not in {"none", "other"}:
+        special_pool = [f"{m} (condition-aware portion)" for m in special_pool]
+    if goal == "fat_loss":
+        special_pool = [f"{m} - lower calorie version" for m in special_pool]
+    elif goal in {"muscle_gain", "weight_gain"}:
+        special_pool = [f"{m} - high protein portion" for m in special_pool]
     special_meal = special_pool[date.today().weekday() % len(special_pool)] if special_pool else "Balanced protein meal with fiber-rich vegetables."
 
     return JsonResponse(
@@ -390,4 +477,3 @@ def plan_api(request):
             "medical_warnings": warnings,
         }
     )
-

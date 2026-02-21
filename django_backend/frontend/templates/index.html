@@ -633,10 +633,12 @@ footer {
       <div id="step1">
         <h4 class="text-center mb-3">Create Account</h4>
         <input id="suUsername" class="form-control mb-3" placeholder="Username">
+        <div id="usernameRuleError" class="error" style="text-align:left;margin-top:-8px;margin-bottom:10px;"></div>
         <div class="password-wrap mb-3">
           <input id="suPassword" type="password" class="form-control" placeholder="New Password">
           <button type="button" class="password-toggle" onclick="togglePassword('suPassword', this)" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
         </div>
+        <div id="passwordRuleError" class="error" style="text-align:left;margin-top:-8px;margin-bottom:10px;"></div>
         <div class="password-wrap mb-3">
           <input id="suConfirm" type="password" class="form-control" placeholder="Confirm Password">
           <button type="button" class="password-toggle" onclick="togglePassword('suConfirm', this)" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
@@ -670,6 +672,26 @@ footer {
 <script>
 let signupData = {};
 
+function validateUsernameRules(username){
+  const u = String(username || '').trim();
+  if (u.length < 3 || u.length > 20) {
+    return 'Username must be 3-20 characters.';
+  }
+  return '';
+}
+
+function validatePasswordRules(password){
+  const p = String(password || '');
+  const rules = [];
+  if (p.length < 8 || p.length > 20) rules.push('8-20 characters');
+  if ((p.match(/[A-Z]/g) || []).length < 1) rules.push('at least 1 uppercase letter');
+  if ((p.match(/[a-z]/g) || []).length < 3) rules.push('at least 3 lowercase letters');
+  if ((p.match(/[0-9]/g) || []).length < 2) rules.push('at least 2 digits');
+  if ((p.match(/[^A-Za-z0-9]/g) || []).length < 1) rules.push('at least 1 special character');
+  if (!rules.length) return '';
+  return 'Password must include: ' + rules.join(', ') + '.';
+}
+
 function togglePassword(inputId, btn){
   const input = document.getElementById(inputId);
   const icon = btn.querySelector('i');
@@ -686,6 +708,15 @@ document.addEventListener('DOMContentLoaded', () => {
     step2.classList.add('d-none');
     step1Error.innerText = '';
     step2Error.innerText = '';
+    usernameRuleError.innerText = '';
+    passwordRuleError.innerText = '';
+  });
+
+  suUsername.addEventListener('input', () => {
+    usernameRuleError.innerText = validateUsernameRules(suUsername.value);
+  });
+  suPassword.addEventListener('input', () => {
+    passwordRuleError.innerText = validatePasswordRules(suPassword.value);
   });
 
   const revealItems = document.querySelectorAll('.reveal');
@@ -773,7 +804,19 @@ function goToStep2() {
   const p = suPassword.value;
   const c = suConfirm.value;
   step1Error.innerText = '';
+  usernameRuleError.innerText = '';
+  passwordRuleError.innerText = '';
   if (!u || !p || !c) { step1Error.innerText = 'All fields are required'; return; }
+  const uErr = validateUsernameRules(u);
+  const pErr = validatePasswordRules(p);
+  if (uErr) {
+    usernameRuleError.innerText = uErr;
+    return;
+  }
+  if (pErr) {
+    passwordRuleError.innerText = pErr;
+    return;
+  }
   if (p !== c) { step1Error.innerText = 'Passwords do not match'; return; }
   signupData.username = u;
   signupData.password = p;

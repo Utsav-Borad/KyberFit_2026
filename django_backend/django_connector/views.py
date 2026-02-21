@@ -1,4 +1,4 @@
-from .views_ai import diet_api, exercise_api
+from .views_recommendations import diet_api, exercise_api
 from .views_dashboard import dashboard_api
 from .views_onboarding import (
     activity_options_api,
@@ -17,4 +17,3 @@ from .views_pages import (
 )
 from .views_plan import plan_api, plan_setup_api
 from .views_user import login_api, profile_api, signup_api, user_details_api
-

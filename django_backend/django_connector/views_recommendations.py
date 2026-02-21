@@ -3,7 +3,7 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from backend.ai.diet_ai import DietPlanner
+from backend.planners.diet_planner import DietPlanner
 from backend.exceptions.validation_errors import InvalidUserDataError
 from backend.models.exercise_recommender import ExerciseRecommender
 from .models import MedicalHistory, User
